@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gram Panchayat Grievance Redressal Portal | Civic Prototype</title>
+  <title>Jan Voice | Gram Panchayat Grievance Redressal Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -18,7 +18,6 @@
     <div class="container header-inner">
       <button type="button" id="brandHomeBtn" class="brand-btn" aria-label="Return to Homepage">
         <span class="brand-emblem" aria-hidden="true">
-          <!-- Official Emblem Vector Icon -->
           <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <circle cx="18" cy="18" r="16.5" stroke="#D97706" stroke-width="1.5" fill="#163A70" />
             <circle cx="18" cy="18" r="11" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.85" />
@@ -27,8 +26,8 @@
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand-title">Gram Panchayat Grievance Redressal Portal</span>
-          <span class="brand-subtitle">Civic Grievance Prototype</span>
+          <span class="brand-title">Jan Voice — Gram Panchayat Portal</span>
+          <span class="brand-subtitle">Civic Grievance &amp; Redressal System</span>
         </span>
       </button>
 
@@ -47,17 +46,28 @@
             <rect x="9" y="10" width="6" height="5" rx="1"></rect>
             <path d="M10 10V8a2 2 0 1 1 4 0v2"></path>
           </svg>
-          <span id="headerAdminBtnLabel">Admin Login</span>
+          <span id="headerAdminBtnLabel">Staff / Admin Login</span>
         </button>
       </nav>
     </div>
   </header>
 
+  <!-- Configuration Warning Banner (shown only if Supabase keys are not set) -->
+  <div id="configWarningBanner" class="config-banner hidden" role="status">
+    <div class="container config-banner-inner">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="12" y1="8" x2="12" y2="12"></line>
+        <line x1="12" y1="16" x2="12.01" y2="16"></line>
+      </svg>
+      <span id="configWarningText">Backend setup required: Please add your Supabase URL and Anon Key in config.js and run supabase_setup.sql.</span>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main class="main-content">
     <!-- ==================== VIEW 1: HOMEPAGE ==================== -->
     <section id="view-home" class="view active" aria-labelledby="hero-heading">
-      <!-- Hero Banner -->
       <div class="hero-banner">
         <div class="container hero-inner">
           <div class="hero-badge">
@@ -68,12 +78,11 @@
           </div>
           <h1 id="hero-heading">Transparent, Accountable &amp; Timely Resolution of Village Civic Issues</h1>
           <p class="hero-lead">
-            Welcome to the Gram Panchayat civic grievance prototype. Citizens can register sample civic complaints with photographic evidence, receive a unique tracking reference, and monitor resolution progress.
+            Welcome to the Jan Voice Gram Panchayat online portal. Citizens can register civic complaints with photographic evidence, receive automated email confirmations, and track real-time field resolution progress.
           </p>
         </div>
       </div>
 
-      <!-- Primary Action Cards -->
       <div class="container section-block">
         <div class="action-cards-grid">
           <!-- Card 1: Make a Complaint -->
@@ -94,16 +103,16 @@
               </div>
             </div>
             <p class="action-card-desc">
-              Submit a formal grievance regarding water supply, street lights, roads, drainage, sanitation, or public health with mandatory photographic evidence.
+              Submit a civic grievance regarding water supply, street lights, roads, drainage, sanitation, or public health with photographic evidence and email confirmation.
             </p>
             <ul class="action-checklist">
               <li>
                 <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Instant unique Complaint ID generation</span>
+                <span>Instant unique Complaint ID &amp; email acknowledgment</span>
               </li>
               <li>
                 <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Direct routing to Panchayat administration</span>
+                <span>Direct assignment to department field officers</span>
               </li>
             </ul>
             <button type="button" id="goToComplaintBtn" class="btn btn-primary btn-lg btn-block">
@@ -131,16 +140,16 @@
               </div>
             </div>
             <p class="action-card-desc">
-              Check the real-time status of a previously submitted complaint using your unique Complaint Reference ID (e.g., GP-2026-1042).
+              Check the real-time status of a submitted complaint using your unique Complaint Reference ID (e.g., JV-2026-1042) and view after-repair proof.
             </p>
             <ul class="action-checklist">
               <li>
                 <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>Live 3-stage resolution progress stepper</span>
+                <span>Live 4-stage resolution progress stepper</span>
               </li>
               <li>
                 <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>View submitted details and photo record</span>
+                <span>View field officer proof or request removal</span>
               </li>
             </ul>
             <button type="button" id="goToTrackBtn" class="btn btn-secondary btn-lg btn-block">
@@ -153,29 +162,36 @@
           </article>
         </div>
 
-        <!-- Official Process Strip -->
+        <!-- Standard Redressal Workflow -->
         <div class="process-strip">
-          <div class="process-strip-title">Standard Redressal Workflow</div>
-          <div class="process-steps">
+          <div class="process-strip-title">Standard 4-Stage Redressal Workflow</div>
+          <div class="process-steps process-steps-4">
             <div class="process-step">
               <span class="step-num">01</span>
               <div>
-                <strong>Lodge Grievance</strong>
-                <p>Fill citizen details, issue category, description, and upload photo evidence.</p>
+                <strong>Pending</strong>
+                <p>Citizen submits complaint details, email, and compressed photo evidence.</p>
               </div>
             </div>
             <div class="process-step">
               <span class="step-num">02</span>
               <div>
-                <strong>Verification &amp; Action</strong>
-                <p>Gram Panchayat officials inspect the complaint and assign field action.</p>
+                <strong>In Progress</strong>
+                <p>Administrator assigns an available department field officer and notifies citizen.</p>
               </div>
             </div>
             <div class="process-step">
               <span class="step-num">03</span>
               <div>
-                <strong>Resolution &amp; Closure</strong>
-                <p>Status is updated in real time from Pending to In Progress and Issue Resolved.</p>
+                <strong>Work Completed</strong>
+                <p>Field officer uploads after-repair photo proof and resolution report.</p>
+              </div>
+            </div>
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <div>
+                <strong>Issue Resolved</strong>
+                <p>Administrator verifies completion proof and closes the grievance.</p>
               </div>
             </div>
           </div>
@@ -199,7 +215,7 @@
         <div class="card form-card">
           <div class="card-header-formal">
             <div>
-              <span class="card-kicker">Form GP-01 | Citizen Grievance Registration</span>
+              <span class="card-kicker">Form JV-01 | Citizen Grievance Registration</span>
               <h1 id="complaint-heading">Register a Civic Complaint</h1>
             </div>
             <span class="required-note">All fields marked <span class="req-star">*</span> are mandatory</span>
@@ -232,35 +248,31 @@
                 <span class="field-error" id="error-contactNumber" role="alert"></span>
               </div>
 
-              <!-- Ward / Village Area -->
+              <!-- Email ID (Mandatory) -->
               <div class="form-group">
-                <label for="wardArea">Ward / Village Area <span class="req-star">*</span></label>
-                <select id="wardArea" name="wardArea" required>
-                  <option value="">-- Select Ward / Area --</option>
-                  <option value="Ward 1 - North Sector">Ward 1 - North Sector</option>
-                  <option value="Ward 2 - Main Bazaar Road">Ward 2 - Main Bazaar Road</option>
-                  <option value="Ward 3 - School &amp; Temple Colony">Ward 3 - School &amp; Temple Colony</option>
-                  <option value="Ward 4 - East Agricultural Belt">Ward 4 - East Agricultural Belt</option>
-                  <option value="Ward 5 - Panchayat Bhavan Vicinity">Ward 5 - Panchayat Bhavan Vicinity</option>
-                  <option value="Ward 6 - South Canal Area">Ward 6 - South Canal Area</option>
-                  <option value="Ward 7 - West Hamlet">Ward 7 - West Hamlet</option>
-                </select>
-                <span class="field-error" id="error-wardArea" role="alert"></span>
+                <label for="citizenEmail">Email ID (For Status &amp; Verification) <span class="req-star">*</span></label>
+                <div class="input-with-icon">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <input type="email" id="citizenEmail" name="citizenEmail" placeholder="applicant@example.com" required autocomplete="email" />
+                </div>
+                <span class="field-error" id="error-citizenEmail" role="alert"></span>
               </div>
 
-              <!-- Problem Category -->
+              <!-- Type of Service Issue -->
               <div class="form-group">
-                <label for="problemCategory">Problem Category <span class="req-star">*</span></label>
-                <select id="problemCategory" name="problemCategory" required>
-                  <option value="">-- Select Problem Category --</option>
+                <label for="serviceType">Type of Service Issue <span class="req-star">*</span></label>
+                <select id="serviceType" name="serviceType" required>
+                  <option value="">-- Select Service Category --</option>
                   <option value="Water Supply">Water Supply</option>
-                  <option value="Street Lights">Street Lights</option>
                   <option value="Roads &amp; Drainage">Roads &amp; Drainage</option>
+                  <option value="Street Lights">Street Lights</option>
                   <option value="Sanitation &amp; Waste">Sanitation &amp; Waste</option>
                   <option value="Public Health">Public Health</option>
-                  <option value="Other">Other</option>
                 </select>
-                <span class="field-error" id="error-problemCategory" role="alert"></span>
+                <span class="field-error" id="error-serviceType" role="alert"></span>
               </div>
             </div>
 
@@ -270,13 +282,13 @@
                 <label for="problemDescription">Detailed Description of the Problem <span class="req-star">*</span></label>
                 <span class="char-counter" id="descCharCounter">0 / 20 min characters</span>
               </div>
-              <textarea id="problemDescription" name="problemDescription" rows="4" placeholder="Describe the exact location, nature of the civic issue, and duration (minimum 20 characters)..." required></textarea>
+              <textarea id="problemDescription" name="problemDescription" rows="4" placeholder="Describe the exact ward/location, nature of the civic issue, and duration (minimum 20 characters)..." required></textarea>
               <span class="field-error" id="error-problemDescription" role="alert"></span>
             </div>
 
             <!-- Photo Evidence -->
             <div class="form-group">
-              <label for="photoEvidence">Photo Evidence of the Problem (.jpg, .jpeg, .png) <span class="req-star">*</span></label>
+              <label for="photoEvidence">Relevant Photo of the Problem (.jpg, .jpeg, .png) <span class="req-star">*</span></label>
               <div class="upload-box" id="uploadDropZone">
                 <input type="file" id="photoEvidence" name="photoEvidence" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="file-input-hidden" required />
                 <div class="upload-placeholder" id="uploadPlaceholder">
@@ -286,7 +298,7 @@
                     <polyline points="21 15 16 10 5 21"></polyline>
                   </svg>
                   <p class="upload-title">Click to upload or select an image file</p>
-                  <p class="upload-hint">Accepted formats: JPG, JPEG, PNG (Maximum 5 MB)</p>
+                  <p class="upload-hint">Accepted formats: JPG, JPEG, PNG (automatically compressed to 1024px for fast upload)</p>
                 </div>
 
                 <div class="upload-preview hidden" id="uploadPreviewContainer">
@@ -302,12 +314,12 @@
 
             <div class="form-actions">
               <button type="button" class="btn btn-outline" data-nav="home">Cancel</button>
-              <button type="submit" class="btn btn-primary btn-lg">
+              <button type="submit" id="submitComplaintBtn" class="btn btn-primary btn-lg">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
-                <span>Submit Complaint</span>
+                <span id="submitComplaintBtnLabel">Submit Complaint</span>
               </button>
             </div>
           </form>
@@ -318,7 +330,12 @@
     <!-- ==================== VIEW 3: CONFIRMATION SCREEN ==================== -->
     <section id="view-confirmation" class="view" aria-labelledby="confirm-heading">
       <div class="container section-block narrow-container">
-        <div class="card confirmation-card">
+        <div class="card confirmation-card printable-acknowledgment">
+          <div class="print-header-only">
+            <strong>JAN VOICE — GRAM PANCHAYAT GRIEVANCE REDRESSAL PORTAL</strong>
+            <span>Citizen Grievance Registration Acknowledgment</span>
+          </div>
+
           <div class="confirm-icon-wrap" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -328,14 +345,14 @@
           <span class="card-kicker">Complaint Acknowledgment</span>
           <h1 id="confirm-heading">Complaint Registered Successfully</h1>
           <p class="confirm-lead">
-            Your grievance has been recorded in the Gram Panchayat Grievance Redressal System and forwarded to the concerned ward officer for review.
+            Your grievance has been recorded in the Jan Voice system and a confirmation email has been dispatched to your registered email address.
           </p>
 
           <div class="id-highlight-box">
             <span class="id-label">Your Unique Complaint ID</span>
             <div class="id-value-row">
-              <strong id="generatedComplaintId" class="id-code">GP-2026-0000</strong>
-              <button type="button" id="copyIdBtn" class="btn btn-sm btn-secondary">
+              <strong id="generatedComplaintId" class="id-code">JV-2026-0000</strong>
+              <button type="button" id="copyIdBtn" class="btn btn-sm btn-secondary no-print">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -345,16 +362,43 @@
             </div>
           </div>
 
+          <div class="ack-summary-grid">
+            <div class="ack-summary-item">
+              <span class="detail-label">Applicant Name</span>
+              <span class="detail-value" id="ackCitizenName">-</span>
+            </div>
+            <div class="ack-summary-item">
+              <span class="detail-label">Registered Email</span>
+              <span class="detail-value" id="ackCitizenEmail">-</span>
+            </div>
+            <div class="ack-summary-item">
+              <span class="detail-label">Service Category</span>
+              <span class="detail-value" id="ackServiceType">-</span>
+            </div>
+            <div class="ack-summary-item">
+              <span class="detail-label">Submission Date</span>
+              <span class="detail-value" id="ackSubmittedDate">-</span>
+            </div>
+          </div>
+
           <div class="official-notice">
             <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <circle cx="12" cy="12" r="10"></circle>
               <line x1="12" y1="16" x2="12" y2="12"></line>
               <line x1="12" y1="8" x2="12.01" y2="8"></line>
             </svg>
-            <p>Please save or note down this Complaint ID carefully. You will need it to track real-time resolution updates on the portal.</p>
+            <p>Please save or print this acknowledgment. Use your Complaint ID on the Track a Complaint page to monitor resolution progress or request removal if needed.</p>
           </div>
 
-          <div class="confirm-actions">
+          <div class="confirm-actions no-print">
+            <button type="button" id="printAckBtn" class="btn btn-secondary btn-lg">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Print Acknowledgement</span>
+            </button>
             <button type="button" id="trackGeneratedBtn" class="btn btn-primary btn-lg">Track This Complaint Now</button>
             <button type="button" class="btn btn-outline btn-lg" data-nav="home">Return to Homepage</button>
           </div>
@@ -378,13 +422,13 @@
         <div class="card track-search-card">
           <span class="card-kicker">Citizen Status Lookup</span>
           <h1 id="track-heading">Track Your Complaint</h1>
-          <p class="track-subtitle">Enter your Complaint ID (e.g., GP-2026-1042) to view current resolution progress.</p>
+          <p class="track-subtitle">Enter your Complaint ID (e.g., JV-2026-1042) to view live resolution progress and field officer proof.</p>
 
           <form id="trackForm" class="track-search-form" novalidate>
             <div class="track-input-group">
               <label for="trackIdInput" class="sr-only">Complaint ID</label>
-              <input type="text" id="trackIdInput" placeholder="Enter Complaint ID (e.g., GP-2026-1042)" autocomplete="off" required />
-              <button type="submit" class="btn btn-primary">
+              <input type="text" id="trackIdInput" placeholder="Enter Complaint ID (e.g., JV-2026-1042)" autocomplete="off" required />
+              <button type="submit" id="trackSearchBtn" class="btn btn-primary">
                 <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <circle cx="11" cy="11" r="8"></circle>
                   <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -396,9 +440,8 @@
 
           <div class="sample-ids-bar">
             <span>Sample IDs for testing:</span>
-            <button type="button" class="sample-chip" data-sample-id="GP-2026-1042">GP-2026-1042</button>
-            <button type="button" class="sample-chip" data-sample-id="GP-2026-1038">GP-2026-1038</button>
-            <button type="button" class="sample-chip" data-sample-id="GP-2026-1025">GP-2026-1025</button>
+            <button type="button" class="sample-chip" data-sample-id="JV-2026-1042">JV-2026-1042</button>
+            <button type="button" class="sample-chip" data-sample-id="JV-2026-1038">JV-2026-1038</button>
           </div>
         </div>
 
@@ -411,7 +454,7 @@
           </svg>
           <div>
             <strong>Complaint Record Not Found</strong>
-            <p id="trackErrorMessage">No complaint matching the entered ID was found. Please verify the ID format (e.g., GP-2026-1042) and try again.</p>
+            <p id="trackErrorMessage">No complaint matching the entered ID was found. Please verify the ID format (e.g., JV-2026-1042) and try again.</p>
           </div>
         </div>
 
@@ -420,20 +463,33 @@
           <div class="track-result-top">
             <div>
               <span class="id-label">Complaint Reference ID</span>
-              <h2 id="resComplaintId" class="res-id">GP-2026-1042</h2>
+              <h2 id="resComplaintId" class="res-id">JV-2026-1042</h2>
               <p class="res-meta">Submitted on <span id="resSubmittedDate"></span></p>
             </div>
-            <div id="resStatusBadge" class="status-badge">Pending</div>
+            <div class="track-top-badges">
+              <div id="resStatusBadge" class="status-badge">Pending</div>
+              <div id="resRemovalBadge" class="status-badge status-removal hidden">Removal Requested</div>
+            </div>
           </div>
 
-          <!-- Progress Stepper -->
+          <!-- Removal Requested Banner -->
+          <div id="trackRemovalBanner" class="alert-banner alert-warning hidden" role="status">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>Removal request flagged. The Gram Panchayat Administrator will verify and delete this record shortly.</span>
+          </div>
+
+          <!-- 4-Stage Progress Stepper -->
           <div class="stepper-container" aria-label="Complaint Resolution Progress">
-            <div class="stepper-track">
+            <div class="stepper-track stepper-track-4">
               <div class="stepper-step" id="step-pending">
                 <div class="step-circle">
                   <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 </div>
-                <span class="step-label">Pending (Submitted)</span>
+                <span class="step-label">Pending</span>
               </div>
               <div class="stepper-line" id="line-1"></div>
               <div class="stepper-step" id="step-progress">
@@ -443,6 +499,13 @@
                 <span class="step-label">In Progress</span>
               </div>
               <div class="stepper-line" id="line-2"></div>
+              <div class="stepper-step" id="step-completed">
+                <div class="step-circle">
+                  <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <span class="step-label">Work Completed</span>
+              </div>
+              <div class="stepper-line" id="line-3"></div>
               <div class="stepper-step" id="step-resolved">
                 <div class="step-circle">
                   <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -463,12 +526,12 @@
               <span class="detail-value" id="resContact"></span>
             </div>
             <div class="res-detail-item">
-              <span class="detail-label">Ward / Village Area</span>
-              <span class="detail-value" id="resWard"></span>
+              <span class="detail-label">Service Category</span>
+              <span class="detail-value" id="resCategory"></span>
             </div>
             <div class="res-detail-item">
-              <span class="detail-label">Problem Category</span>
-              <span class="detail-value" id="resCategory"></span>
+              <span class="detail-label">Assigned Field Officer</span>
+              <span class="detail-value" id="resAssignedOfficer">Not yet assigned</span>
             </div>
           </div>
 
@@ -478,11 +541,59 @@
           </div>
 
           <div class="res-photo-block">
-            <span class="detail-label">Uploaded Photo Evidence</span>
+            <span class="detail-label">Submitted Problem Photo Evidence</span>
             <div class="res-photo-wrap">
               <img id="resPhotoThumb" src="" alt="Submitted complaint photo evidence" class="clickable-thumb" title="Click to view full size" />
               <button type="button" id="resViewPhotoBtn" class="btn btn-sm btn-outline">View Full-Size Image</button>
             </div>
+          </div>
+
+          <!-- Resolution Proof Section (shown once Work Completed or Issue Resolved) -->
+          <div id="resResolutionBlock" class="res-resolution-block hidden">
+            <div class="resolution-block-header">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <strong>Field Officer Resolution &amp; Verification Proof</strong>
+            </div>
+            <div class="res-description-block">
+              <span class="detail-label">Action Taken / Resolution Notes</span>
+              <p id="resResolutionDesc" class="detail-paragraph"></p>
+            </div>
+            <div class="res-photo-block" id="resResolutionPhotoWrap">
+              <span class="detail-label">After-Repair Proof Photo</span>
+              <div class="res-photo-wrap">
+                <img id="resResolutionPhotoThumb" src="" alt="After-repair proof photo" class="clickable-thumb" title="Click to view full size" />
+                <button type="button" id="resViewResolutionPhotoBtn" class="btn btn-sm btn-outline">View Full-Size Proof</button>
+              </div>
+            </div>
+            <div id="resResolutionDocWrap" class="res-doc-wrap hidden">
+              <span class="detail-label">Supporting Document Proof</span>
+              <a id="resResolutionDocLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span>Open Supporting Document</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Not Me / Request Removal Action -->
+          <div id="trackRemovalActionRow" class="track-removal-action hidden">
+            <div class="removal-action-text">
+              <strong>Did not submit this complaint or want to withdraw it?</strong>
+              <span>Verify your registered email address to flag this record for administrator removal.</span>
+            </div>
+            <button type="button" id="requestRemovalBtn" class="btn btn-outline-danger">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="15" y1="9" x2="9" y2="15"></line>
+                <line x1="9" y1="9" x2="15" y2="15"></line>
+              </svg>
+              <span>Not Me / Request Removal</span>
+            </button>
           </div>
         </div>
       </div>
@@ -497,6 +608,10 @@
             <h1 id="admin-heading">Grievance Management Dashboard</h1>
           </div>
           <div class="admin-topbar-actions">
+            <span class="realtime-pill" id="adminRealtimeStatus" title="Supabase Realtime Sync">
+              <span class="realtime-dot"></span>
+              <span>Live Sync Active</span>
+            </span>
             <span class="admin-user-pill">
               <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
@@ -515,7 +630,7 @@
         </div>
 
         <!-- Overview Metrics -->
-        <div class="metrics-grid">
+        <div class="metrics-grid metrics-grid-5">
           <div class="metric-card metric-total">
             <span class="metric-label">Total Complaints</span>
             <strong class="metric-value" id="metricTotal">0</strong>
@@ -528,47 +643,148 @@
             <span class="metric-label">In Progress</span>
             <strong class="metric-value" id="metricProgress">0</strong>
           </div>
+          <div class="metric-card metric-completed">
+            <span class="metric-label">Work Completed</span>
+            <strong class="metric-value" id="metricCompleted">0</strong>
+          </div>
           <div class="metric-card metric-resolved">
             <span class="metric-label">Issue Resolved</span>
             <strong class="metric-value" id="metricResolved">0</strong>
           </div>
         </div>
 
-        <!-- Filter & Search Controls -->
-        <div class="card admin-table-card">
+        <!-- Admin Panel Tabs: Complaints vs Field Personnel -->
+        <div class="admin-panel-tabs" role="tablist" aria-label="Admin Dashboard Sections">
+          <button type="button" class="admin-panel-tab active" id="adminPanelTabComplaints" data-admin-panel="complaints">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span>Complaints Queue</span>
+          </button>
+          <button type="button" class="admin-panel-tab" id="adminPanelTabPersonnel" data-admin-panel="personnel">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>All Field Personnel (<span id="personnelCountBadge">0</span>)</span>
+          </button>
+        </div>
+
+        <!-- Panel 1: Complaints Management -->
+        <div id="adminPanelComplaints" class="card admin-table-card">
           <div class="table-toolbar">
             <div class="filter-tabs" role="tablist" aria-label="Filter complaints by status">
               <button type="button" class="filter-tab active" data-filter="All">All</button>
               <button type="button" class="filter-tab" data-filter="Pending">Pending</button>
               <button type="button" class="filter-tab" data-filter="In Progress">In Progress</button>
+              <button type="button" class="filter-tab" data-filter="Work Completed">Work Completed</button>
               <button type="button" class="filter-tab" data-filter="Issue Resolved">Issue Resolved</button>
+              <button type="button" class="filter-tab filter-tab-danger" data-filter="Removal Requested">Removal Requested</button>
             </div>
             <div class="table-search">
               <label for="adminSearchInput" class="sr-only">Search complaints</label>
-              <input type="search" id="adminSearchInput" placeholder="Search by ID, name, or category..." />
+              <input type="search" id="adminSearchInput" placeholder="Search by ID, citizen name, email, or category..." />
             </div>
           </div>
 
-          <div class="table-responsive">
-            <table class="complaints-table">
-              <thead>
-                <tr>
-                  <th>Complaint ID &amp; Date</th>
-                  <th>Citizen Details</th>
-                  <th>Category &amp; Description</th>
-                  <th>Photo</th>
-                  <th>Current Status</th>
-                  <th>Update Status</th>
-                </tr>
-              </thead>
-              <tbody id="adminComplaintsBody">
-                <!-- Populated by JS -->
-              </tbody>
-            </table>
+          <div id="adminComplaintsList" class="admin-complaints-list">
+            <!-- Populated dynamically by JS -->
           </div>
 
           <div id="adminEmptyState" class="empty-state hidden">
             <p>No complaints match the selected filter criteria.</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Field Personnel Overview -->
+        <div id="adminPanelPersonnel" class="card admin-table-card hidden">
+          <div class="personnel-panel-header">
+            <div>
+              <h2>Department-Wise Field Personnel Roster</h2>
+              <p>Live availability status synced across all sessions.</p>
+            </div>
+          </div>
+          <div id="adminPersonnelGrid" class="personnel-departments-grid">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 6: FIELD PERSONNEL PORTAL ==================== -->
+    <section id="view-field" class="view" aria-labelledby="field-heading">
+      <div class="container section-block">
+        <div class="admin-topbar">
+          <div>
+            <span class="card-kicker">Jan Voice Field Operations</span>
+            <h1 id="field-heading">Field Personnel Portal</h1>
+          </div>
+          <div class="admin-topbar-actions">
+            <span id="fieldStatusBadge" class="status-badge status-resolved">Available</span>
+            <span class="admin-user-pill">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span><strong id="fieldOfficerName">Officer</strong> (<span id="fieldOfficerCode">FP-00</span>)</span>
+            </span>
+            <button type="button" id="fieldLogoutBtn" class="btn btn-outline-danger">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                <polyline points="16 17 21 12 16 7"></polyline>
+                <line x1="21" y1="12" x2="9" y2="12"></line>
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Officer Profile Strip -->
+        <div class="card field-profile-strip">
+          <div class="field-profile-item">
+            <span class="detail-label">Department</span>
+            <span class="detail-value" id="fieldOfficerDept">-</span>
+          </div>
+          <div class="field-profile-item">
+            <span class="detail-label">Staff Code</span>
+            <span class="detail-value" id="fieldOfficerCodeDetail">-</span>
+          </div>
+          <div class="field-profile-item">
+            <span class="detail-label">Email</span>
+            <span class="detail-value" id="fieldOfficerEmail">-</span>
+          </div>
+          <div class="field-profile-item">
+            <span class="detail-label">Active Assignment</span>
+            <span class="detail-value" id="fieldActiveCode">None</span>
+          </div>
+        </div>
+
+        <!-- Currently Assigned Task -->
+        <div class="card field-section-card">
+          <div class="card-header-formal">
+            <div>
+              <span class="card-kicker">Active Assignment</span>
+              <h2>Currently Assigned Complaint</h2>
+            </div>
+          </div>
+          <div id="fieldActiveTaskContainer">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Past Completed Tasks -->
+        <div class="card field-section-card">
+          <div class="card-header-formal">
+            <div>
+              <span class="card-kicker">Work History</span>
+              <h2>Completed &amp; Resolved Tasks</h2>
+            </div>
+          </div>
+          <div id="fieldCompletedTasksList" class="field-history-list">
+            <!-- Populated by JS -->
           </div>
         </div>
       </div>
@@ -579,7 +795,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-col">
-        <strong>Gram Panchayat Grievance Redressal Portal</strong>
+        <strong>Jan Voice — Gram Panchayat Grievance Portal</strong>
         <p>Demo Digital Civic Services Platform for Village Administration &amp; Citizen Welfare.</p>
       </div>
       <div class="footer-col">
@@ -588,21 +804,21 @@
         <p>Email: demo.support@example.com</p>
       </div>
       <div class="footer-col footer-disclaimer">
-        <p>Demo Prototype &mdash; Gram Panchayat Grievance Portal</p>
-        <p>Disclaimer: This is a demonstration prototype and not an official government website. All records are stored locally in your browser; please do not enter real sensitive personal information.</p>
+        <p>Demo Prototype &mdash; Jan Voice Portal</p>
+        <p>Disclaimer: This is a demonstration prototype and not an official government website. Please do not enter sensitive personal data.</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
-  <div id="adminLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <!-- ==================== STAFF / ADMIN LOGIN MODAL ==================== -->
+  <div id="staffLoginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
     <div class="modal-dialog">
       <div class="modal-header">
         <div class="modal-title-group">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
           </svg>
-          <h2 id="loginModalTitle">Demo Admin Login</h2>
+          <h2 id="loginModalTitle">Staff / Admin Portal Login</h2>
         </div>
         <button type="button" id="closeLoginModalBtn" class="modal-close-btn" aria-label="Close login modal">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -612,6 +828,12 @@
         </button>
       </div>
 
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" id="loginTabAdmin" data-login-role="admin">Gram Panchayat Admin</button>
+        <button type="button" class="modal-tab" id="loginTabField" data-login-role="field">Field Personnel</button>
+      </div>
+
+      <!-- Admin Login Form -->
       <form id="adminLoginForm" class="modal-body" novalidate>
         <div id="loginErrorBanner" class="alert-banner alert-error hidden" role="alert">
           <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -633,14 +855,136 @@
         </div>
 
         <div class="demo-creds-note">
-          <strong>Demo Credentials for Testing:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+          <div>
+            <strong>Quick-Fill Demo Credentials:</strong> Username: <code>admin</code> | Password: <code>admin123</code>
+          </div>
+          <button type="button" id="quickFillAdminBtn" class="btn btn-sm btn-secondary">Quick-Fill Admin</button>
         </div>
 
         <div class="modal-footer">
-          <button type="button" id="cancelLoginBtn" class="btn btn-outline">Cancel</button>
-          <button type="submit" class="btn btn-primary">Sign In to Dashboard</button>
+          <button type="button" class="btn btn-outline cancel-login-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Sign In to Admin Dashboard</button>
         </div>
       </form>
+
+      <!-- Field Personnel Login Form -->
+      <form id="fieldLoginForm" class="modal-body hidden" novalidate>
+        <div id="fieldLoginErrorBanner" class="alert-banner alert-error hidden" role="alert">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="fieldLoginErrorMsg">Invalid staff email/code or password.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="fieldLoginIdentifier">Staff Email or Staff Code</label>
+          <input type="text" id="fieldLoginIdentifier" placeholder="e.g., ramesh.naik@janvoice.demo or FP-WAT-01" required />
+        </div>
+
+        <div class="form-group">
+          <label for="fieldLoginPassword">Password</label>
+          <input type="password" id="fieldLoginPassword" placeholder="Enter password" required />
+        </div>
+
+        <div class="demo-creds-note demo-creds-column">
+          <strong>Quick-Fill Field Officer Demo Selector:</strong>
+          <div class="quick-fill-row">
+            <select id="quickFillFieldSelect" aria-label="Select demo field officer">
+              <option value="">-- Select a Field Officer --</option>
+            </select>
+            <button type="button" id="quickFillFieldBtn" class="btn btn-sm btn-secondary">Quick-Fill</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline cancel-login-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Sign In to Field Portal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== REQUEST REMOVAL MODAL ==================== -->
+  <div id="removalModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="removalModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="15" y1="9" x2="9" y2="15"></line>
+            <line x1="9" y1="9" x2="15" y2="15"></line>
+          </svg>
+          <h2 id="removalModalTitle">Verify &amp; Request Complaint Removal</h2>
+        </div>
+        <button type="button" id="closeRemovalModalBtn" class="modal-close-btn" aria-label="Close removal modal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="removalForm" class="modal-body" novalidate>
+        <p class="modal-desc">
+          To prevent unauthorized removal requests, please enter the <strong>Email ID</strong> registered with complaint <strong id="removalTargetCode">JV-2026-0000</strong>.
+        </p>
+
+        <div id="removalErrorBanner" class="alert-banner alert-error hidden" role="alert">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <span id="removalErrorMsg">The entered email does not match our records.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="removalVerifyEmail">Registered Email ID <span class="req-star">*</span></label>
+          <input type="email" id="removalVerifyEmail" placeholder="Enter registered email address" required />
+        </div>
+
+        <div class="form-group">
+          <label for="removalReason">Brief Reason (Optional)</label>
+          <textarea id="removalReason" rows="2" placeholder="e.g., Submitted by mistake or issue already resolved locally"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelRemovalBtn" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="confirmRemovalBtn" class="btn btn-danger">Submit Removal Request</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRM DELETE MODAL ==================== -->
+  <div id="confirmDeleteModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+          </svg>
+          <h2 id="deleteModalTitle">Confirm Record Deletion</h2>
+        </div>
+        <button type="button" id="closeDeleteModalBtn" class="modal-close-btn" aria-label="Close delete dialog">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          Are you sure you want to permanently delete complaint <strong id="deleteTargetCode">JV-2026-0000</strong>? If a field officer is currently assigned, their status will automatically reset to Available.
+        </p>
+        <div class="modal-footer">
+          <button type="button" id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+          <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Delete Permanently</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -666,6 +1010,10 @@
   <!-- Toast Notification -->
   <div id="toastBanner" class="toast-banner hidden" role="status" aria-live="polite"></div>
 
+  <!-- Supabase JS Client & EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

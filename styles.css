@@ -1536,3 +1536,603 @@ textarea.invalid,
     font-size: 0.74rem;
   }
 }
+
+/* ============================================================================
+   JAN VOICE FULL-STACK UPGRADE STYLES
+   ============================================================================ */
+
+:root {
+  --status-completed: #7C3AED;
+  --status-completed-bg: #EDE9FE;
+  --status-removal: #DC2626;
+  --status-removal-bg: #FEF2F2;
+}
+
+/* Configuration Warning Banner */
+.config-banner {
+  background-color: #FEF3C7;
+  border-bottom: 1px solid #F59E0B;
+  color: #92400E;
+  padding: 10px 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.config-banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 4-Stage Process Strip */
+.process-steps-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Additional Status Badges */
+.status-completed {
+  background-color: var(--status-completed-bg);
+  color: var(--status-completed);
+  border: 1px solid #C4B5FD;
+}
+
+.status-removal {
+  background-color: var(--status-removal-bg);
+  color: var(--status-removal);
+  border: 1px solid #FCA5A5;
+  font-weight: 700;
+}
+
+.alert-warning {
+  background-color: #FEF3C7;
+  border: 1px solid #F59E0B;
+  color: #92400E;
+}
+
+.btn-danger {
+  background-color: #DC2626;
+  color: #FFFFFF;
+  border: 1px solid #B91C1C;
+}
+
+.btn-danger:hover {
+  background-color: #B91C1C;
+}
+
+/* Confirmation Acknowledgment Grid & Print */
+.print-header-only {
+  display: none;
+}
+
+.ack-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+  padding: 16px;
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  text-align: left;
+}
+
+.ack-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Track Complaint Additions */
+.track-top-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stepper-track-4 {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.res-resolution-block {
+  margin-top: 22px;
+  padding: 18px;
+  background-color: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: var(--radius-sm);
+}
+
+.resolution-block-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #15803D;
+  font-size: 0.96rem;
+  margin-bottom: 12px;
+}
+
+.res-doc-wrap {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.track-removal-action {
+  margin-top: 22px;
+  padding: 16px;
+  background-color: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.removal-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.86rem;
+  color: #7F1D1D;
+}
+
+/* Admin 5-Column Metrics & Live Sync Pill */
+.metrics-grid-5 {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.metric-completed {
+  border-top: 3px solid var(--status-completed);
+}
+
+.realtime-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background-color: #DCFCE7;
+  color: #15803D;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid #BBF7D0;
+}
+
+.realtime-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #16A34A;
+  animation: pulseDot 1.8s infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Admin Sub-Panel Tabs */
+.admin-panel-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.admin-panel-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  background-color: #FFFFFF;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.admin-panel-tab.active {
+  background-color: var(--primary);
+  color: #FFFFFF;
+  border-color: var(--primary);
+}
+
+.filter-tab-danger.active {
+  background-color: #DC2626;
+  border-color: #DC2626;
+  color: #FFFFFF;
+}
+
+/* Admin Complaint Cards */
+.admin-complaints-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px;
+}
+
+.admin-complaint-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 18px;
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-complaint-card.removal-flagged {
+  background-color: #FEF2F2;
+  border: 2px solid #DC2626;
+}
+
+.admin-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+}
+
+.admin-card-id-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-card-code {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.admin-card-date {
+  font-size: 0.8rem;
+  color: var(--text-light);
+}
+
+.admin-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-card-body {
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr 140px;
+  gap: 16px;
+  align-items: start;
+}
+
+.admin-card-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.86rem;
+}
+
+.admin-card-desc {
+  font-size: 0.88rem;
+  color: var(--text-main);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.admin-card-thumb {
+  width: 140px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+}
+
+.admin-removal-note {
+  padding: 10px 12px;
+  background-color: #FEE2E2;
+  border-left: 4px solid #DC2626;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #7F1D1D;
+}
+
+.admin-proof-summary {
+  padding: 12px;
+  background-color: #F5F3FF;
+  border: 1px solid #DDD6FE;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+}
+
+.admin-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.assign-control-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.assign-control-row select,
+.status-override-select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  background-color: #FFFFFF;
+}
+
+.admin-utility-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Field Personnel Directory Panel */
+.personnel-panel-header {
+  padding: 18px 20px 8px;
+}
+
+.personnel-panel-header h2 {
+  margin: 0 0 4px;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.personnel-panel-header p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.personnel-departments-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 16px 20px 22px;
+}
+
+.dept-group-card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.dept-group-title {
+  background-color: #F8FAFC;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--primary);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.personnel-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.personnel-row:last-child {
+  border-bottom: none;
+}
+
+.personnel-info strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.personnel-info span {
+  font-size: 0.78rem;
+  color: var(--text-light);
+}
+
+/* Field Personnel Portal */
+.field-profile-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 18px 22px;
+  margin-bottom: 20px;
+}
+
+.field-profile-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.field-section-card {
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.field-task-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.field-task-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-completion-form {
+  background-color: #F8FAFC;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+
+.field-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.field-history-item {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Modal Tabs & Helpers */
+.modal-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-light);
+  background-color: #F8FAFC;
+}
+
+.modal-tab {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.modal-tab.active {
+  color: var(--primary);
+  background-color: #FFFFFF;
+  border-bottom-color: var(--primary);
+}
+
+.modal-sm {
+  max-width: 440px;
+}
+
+.modal-desc {
+  margin: 0 0 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.demo-creds-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.demo-creds-column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.quick-fill-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.quick-fill-row select {
+  flex: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+/* Responsive Additions */
+@media (max-width: 960px) {
+  .process-steps-4,
+  .metrics-grid-5,
+  .personnel-departments-grid,
+  .field-profile-strip,
+  .field-task-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-card-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .process-steps-4,
+  .metrics-grid-5,
+  .personnel-departments-grid,
+  .field-profile-strip,
+  .field-task-grid,
+  .ack-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Rules for Citizen Acknowledgement */
+@media print {
+  body {
+    background-color: #FFFFFF;
+  }
+
+  .gov-top-strip,
+  .site-header,
+  .site-footer,
+  .config-banner,
+  .no-print {
+    display: none !important;
+  }
+
+  .printable-acknowledgment {
+    box-shadow: none !important;
+    border: 2px solid #0F2C59 !important;
+    padding: 24px !important;
+  }
+
+  .print-header-only {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #0F2C59;
+    color: #0F2C59;
+    font-size: 0.95rem;
+  }
+}
