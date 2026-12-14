@@ -312,15 +312,68 @@
               <span class="field-error" id="error-photoEvidence" role="alert"></span>
             </div>
 
-            <div class="form-actions">
+            <div id="complaintSubmitActions" class="form-actions">
               <button type="button" class="btn btn-outline" data-nav="home">Cancel</button>
               <button type="submit" id="submitComplaintBtn" class="btn btn-primary btn-lg">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
                 </svg>
-                <span id="submitComplaintBtnLabel">Submit Complaint</span>
+                <span id="submitComplaintBtnLabel">Verify Email &amp; Proceed</span>
               </button>
+            </div>
+
+            <!-- Inline Email OTP Verification Card -->
+            <div id="otpVerificationCard" class="otp-verification-card hidden" role="region" aria-labelledby="otpHeading">
+              <div class="otp-card-header">
+                <div class="otp-icon-badge" aria-hidden="true">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 id="otpHeading">Email Verification Required</h3>
+                  <p class="otp-notice">
+                    A 6-digit verification code has been sent to <strong id="otpTargetEmailDisplay"></strong>. Code expires in 5 minutes.
+                  </p>
+                </div>
+              </div>
+
+              <div id="otpInlineError" class="alert-banner alert-error hidden" role="alert">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span id="otpInlineErrorMsg">Invalid verification code.</span>
+              </div>
+
+              <div class="otp-input-row">
+                <label for="otpCodeInput" class="sr-only">6-Digit Verification Code</label>
+                <input
+                  type="text"
+                  id="otpCodeInput"
+                  class="otp-code-input"
+                  inputmode="numeric"
+                  pattern="[0-9]*"
+                  maxlength="6"
+                  autocomplete="one-time-code"
+                  placeholder="000000"
+                />
+              </div>
+
+              <div class="otp-actions-row">
+                <button type="button" id="verifyOtpSubmitBtn" class="btn btn-primary btn-lg">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                  <span id="verifyOtpSubmitBtnLabel">Verify &amp; Submit Complaint</span>
+                </button>
+                <button type="button" id="resendOtpBtn" class="btn btn-secondary" disabled>Resend Code (60s)</button>
+                <button type="button" id="changeEmailBtn" class="btn btn-outline">Change Email</button>
+              </div>
             </div>
           </form>
         </div>
@@ -342,10 +395,10 @@
               <polyline points="22 4 12 14.01 9 11.01"></polyline>
             </svg>
           </div>
-          <span class="card-kicker">Complaint Acknowledgment</span>
+          <span class="card-kicker">Official Acknowledgement Receipt</span>
           <h1 id="confirm-heading">Complaint Registered Successfully</h1>
           <p class="confirm-lead">
-            Your grievance has been recorded in the Jan Voice system and a confirmation email has been dispatched to your registered email address.
+            Your email has been verified and your grievance is now recorded in the Jan Voice system. Please copy or print this Official Acknowledgement Receipt for your records.
           </p>
 
           <div class="id-highlight-box">

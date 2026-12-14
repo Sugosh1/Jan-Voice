@@ -38,6 +38,10 @@
   let selectedResolutionDocFile = null;
   let toastTimeout = null;
 
+  // Scoped In-Memory OTP Session (clears on refresh)
+  let otpSession = null;
+  let otpCooldownInterval = null;
+
   // --------------------------------------------------------------------------
   // DOM REFERENCES
   // --------------------------------------------------------------------------
@@ -75,8 +79,20 @@
   const photoPreviewImg = document.getElementById('photoPreviewImg');
   const photoFileName = document.getElementById('photoFileName');
   const removePhotoBtn = document.getElementById('removePhotoBtn');
+  const complaintSubmitActions = document.getElementById('complaintSubmitActions');
   const submitComplaintBtn = document.getElementById('submitComplaintBtn');
   const submitComplaintBtnLabel = document.getElementById('submitComplaintBtnLabel');
+
+  // Inline OTP Verification Elements
+  const otpVerificationCard = document.getElementById('otpVerificationCard');
+  const otpTargetEmailDisplay = document.getElementById('otpTargetEmailDisplay');
+  const otpInlineError = document.getElementById('otpInlineError');
+  const otpInlineErrorMsg = document.getElementById('otpInlineErrorMsg');
+  const otpCodeInput = document.getElementById('otpCodeInput');
+  const verifyOtpSubmitBtn = document.getElementById('verifyOtpSubmitBtn');
+  const verifyOtpSubmitBtnLabel = document.getElementById('verifyOtpSubmitBtnLabel');
+  const resendOtpBtn = document.getElementById('resendOtpBtn');
+  const changeEmailBtn = document.getElementById('changeEmailBtn');
 
   // Confirmation View
   const generatedComplaintIdEl = document.getElementById('generatedComplaintId');
@@ -273,28 +289,21 @@
   // --------------------------------------------------------------------------
   // EMAILJS NON-BLOCKING AUTOMATION
   // --------------------------------------------------------------------------
-  async function sendRegistrationEmail(complaint) {
+  async function sendOtpEmail(toEmail, citizenName, serviceType, otpCode) {
     if (!isEmailConfigured || !cfg.EMAILJS_SERVICE_ID || !cfg.EMAILJS_REGISTRATION_TEMPLATE_ID) {
-      return;
+      throw new Error('EmailJS keys are not configured in config.js.');
     }
     if (cfg.EMAILJS_SERVICE_ID.startsWith('YOUR_') || cfg.EMAILJS_REGISTRATION_TEMPLATE_ID.startsWith('YOUR_')) {
-      return;
+      throw new Error('Please replace placeholder EmailJS keys in config.js.');
     }
-    try {
-      await window.emailjs.send(cfg.EMAILJS_SERVICE_ID, cfg.EMAILJS_REGISTRATION_TEMPLATE_ID, {
-        to_email: complaint.citizen_email,
-        citizen_name: complaint.citizen_name,
-        complaint_code: complaint.complaint_code,
-        service_type: complaint.service_type,
-        description: complaint.description,
-        submitted_date: formatDateTime(complaint.created_at),
-        portal_url: window.location.href.split('#')[0],
-        removal_instructions:
-          "If you did not submit this complaint or wish to cancel it, visit the 'Track a Complaint' page on our portal, enter your Complaint ID, and click 'Not Me / Request Removal'."
-      });
-    } catch (err) {
-      console.warn('EmailJS registration notification failed (non-blocking):', err);
-    }
+
+    await window.emailjs.send(cfg.EMAILJS_SERVICE_ID, cfg.EMAILJS_REGISTRATION_TEMPLATE_ID, {
+      to_email: toEmail,
+      citizen_name: citizenName,
+      otp_code: otpCode,
+      service_type: serviceType,
+      portal_url: window.location.href.split('#')[0]
+    });
   }
 
   async function sendStatusEmail(complaint, newStatus, assignedOfficer, resolutionNotes) {
@@ -594,6 +603,7 @@
   function resetComplaintForm() {
     complaintForm.reset();
     clearComplaintFormErrors();
+    clearOtpState(true);
     selectedComplaintPhotoFile = null;
     photoPreviewImg.src = '';
     photoFileName.textContent = '';
@@ -601,6 +611,106 @@
     uploadPlaceholder.classList.remove('hidden');
     descCharCounter.textContent = '0 / 20 min characters';
     descCharCounter.classList.remove('valid');
+  }
+
+  function showOtpError(message) {
+    otpInlineErrorMsg.textContent = message;
+    otpInlineError.classList.remove('hidden');
+  }
+
+  function hideOtpError() {
+    otpInlineError.classList.add('hidden');
+  }
+
+  function stopOtpCooldownTimer() {
+    if (otpCooldownInterval) {
+      clearInterval(otpCooldownInterval);
+      otpCooldownInterval = null;
+    }
+  }
+
+  function clearOtpState(unlockEmail = true) {
+    otpSession = null;
+    stopOtpCooldownTimer();
+    hideOtpError();
+    if (otpCodeInput) otpCodeInput.value = '';
+    if (otpVerificationCard) otpVerificationCard.classList.add('hidden');
+    if (complaintSubmitActions) complaintSubmitActions.classList.remove('hidden');
+    if (unlockEmail && citizenEmailInput) {
+      citizenEmailInput.readOnly = false;
+    }
+  }
+
+  function startOtpCooldownTimer() {
+    stopOtpCooldownTimer();
+    const updateBtn = () => {
+      if (!otpSession) {
+        stopOtpCooldownTimer();
+        return;
+      }
+      const remainingMs = otpSession.cooldownUntil - Date.now();
+      if (remainingMs <= 0) {
+        resendOtpBtn.disabled = false;
+        resendOtpBtn.textContent = 'Resend Code';
+        stopOtpCooldownTimer();
+      } else {
+        const secs = Math.ceil(remainingMs / 1000);
+        resendOtpBtn.disabled = true;
+        resendOtpBtn.textContent = `Resend Code (${secs}s)`;
+      }
+    };
+    updateBtn();
+    otpCooldownInterval = setInterval(updateBtn, 1000);
+  }
+
+  async function dispatchOtpFlow(isResend = false) {
+    const email = citizenEmailInput.value.trim().toLowerCase();
+    const citizenName = fullNameInput.value.trim();
+    const serviceType = serviceTypeInput.value;
+
+    const targetBtn = isResend ? resendOtpBtn : submitComplaintBtn;
+    const targetLabel = isResend ? resendOtpBtn : submitComplaintBtnLabel;
+    const originalText = isResend ? 'Resend Code' : 'Verify Email & Proceed';
+
+    targetBtn.disabled = true;
+    targetLabel.textContent = 'Sending OTP...';
+    hideOtpError();
+
+    try {
+      const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+      await sendOtpEmail(email, citizenName, serviceType, otpCode);
+
+      otpSession = {
+        code: otpCode,
+        email: email,
+        expiresAt: Date.now() + 5 * 60 * 1000, // 5-minute expiry
+        attempts: 0,
+        maxAttempts: 3,
+        cooldownUntil: Date.now() + 60 * 1000 // 60-second resend cooldown
+      };
+
+      citizenEmailInput.readOnly = true;
+      otpTargetEmailDisplay.textContent = email;
+      otpCodeInput.value = '';
+      complaintSubmitActions.classList.add('hidden');
+      otpVerificationCard.classList.remove('hidden');
+      startOtpCooldownTimer();
+      showToast('6-digit verification code sent to ' + email);
+      setTimeout(() => otpCodeInput.focus(), 60);
+    } catch (err) {
+      console.error('OTP dispatch failed:', err);
+      const msg = err.message || 'Failed to send verification email. Please check EmailJS settings.';
+      if (isResend) {
+        showOtpError(msg);
+      } else {
+        showToast(msg);
+      }
+    } finally {
+      if (!isResend) {
+        targetBtn.disabled = false;
+        targetLabel.textContent = originalText;
+      }
+    }
   }
 
   async function handleComplaintSubmit(e) {
@@ -613,9 +723,58 @@
       showToast('Please configure SUPABASE_URL and SUPABASE_ANON_KEY in config.js first.');
       return;
     }
+    await dispatchOtpFlow(false);
+  }
 
-    submitComplaintBtn.disabled = true;
-    submitComplaintBtnLabel.textContent = 'Compressing & Submitting...';
+  async function handleVerifyOtpAndSubmit() {
+    hideOtpError();
+
+    if (!otpSession) {
+      showOtpError('Verification session not found. Please request a new code.');
+      return;
+    }
+
+    // 1. Email Lock Check
+    const currentEmail = citizenEmailInput.value.trim().toLowerCase();
+    if (currentEmail !== otpSession.email) {
+      showOtpError('Email address changed after OTP dispatch. Please click Change Email and verify again.');
+      return;
+    }
+
+    // 2. Expiry Check
+    if (Date.now() > otpSession.expiresAt) {
+      showOtpError('Verification code expired. Please request a new code.');
+      return;
+    }
+
+    // 3. Brute-Force Guard
+    const enteredCode = otpCodeInput.value.trim();
+    if (!/^\d{6}$/.test(enteredCode)) {
+      showOtpError('Please enter the 6-digit numeric verification code.');
+      return;
+    }
+
+    otpSession.attempts += 1;
+    if (otpSession.attempts > otpSession.maxAttempts) {
+      otpSession.code = null;
+      showOtpError('Maximum verification attempts exceeded. Please request a new code after cooldown.');
+      return;
+    }
+
+    if (enteredCode !== otpSession.code) {
+      const remaining = otpSession.maxAttempts - otpSession.attempts;
+      if (remaining <= 0) {
+        otpSession.code = null;
+        showOtpError('Incorrect code. Maximum attempts reached — please request a new code.');
+      } else {
+        showOtpError(`Incorrect verification code. ${remaining} attempt(s) remaining.`);
+      }
+      return;
+    }
+
+    // 4. Match & Commit to Supabase (No second email sent to conserve quota)
+    verifyOtpSubmitBtn.disabled = true;
+    verifyOtpSubmitBtnLabel.textContent = 'Compressing & Submitting...';
 
     try {
       const complaintCode = generateComplaintCode();
@@ -627,7 +786,7 @@
         complaint_code: complaintCode,
         citizen_name: fullNameInput.value.trim(),
         contact_number: contactNumberInput.value.trim(),
-        citizen_email: citizenEmailInput.value.trim(),
+        citizen_email: currentEmail,
         service_type: serviceTypeInput.value,
         description: problemDescriptionInput.value.trim(),
         initial_photo_url: photoUrl,
@@ -644,10 +803,7 @@
 
       lastSubmittedComplaint = inserted;
 
-      // Non-blocking EmailJS Registration Confirmation
-      sendRegistrationEmail(inserted);
-
-      // Populate Confirmation View
+      // Populate Official Acknowledgement Receipt Card directly on UI
       generatedComplaintIdEl.textContent = inserted.complaint_code;
       ackCitizenName.textContent = inserted.citizen_name;
       ackCitizenEmail.textContent = inserted.citizen_email;
@@ -657,13 +813,13 @@
       resetComplaintForm();
       await loadAllData();
       navigateTo('confirmation');
-      showToast('Complaint registered: ' + inserted.complaint_code);
+      showToast('Email verified and complaint registered: ' + inserted.complaint_code);
     } catch (err) {
       console.error('Complaint submission failed:', err);
-      showToast('Submission failed: ' + (err.message || 'Please check Supabase configuration.'));
+      showOtpError('Submission failed: ' + (err.message || 'Please check Supabase configuration.'));
     } finally {
-      submitComplaintBtn.disabled = false;
-      submitComplaintBtnLabel.textContent = 'Submit Complaint';
+      verifyOtpSubmitBtn.disabled = false;
+      verifyOtpSubmitBtnLabel.textContent = 'Verify & Submit Complaint';
     }
   }
 
@@ -1486,6 +1642,23 @@
   });
 
   complaintForm.addEventListener('submit', handleComplaintSubmit);
+
+  // Inline OTP Verification Events
+  otpCodeInput.addEventListener('input', () => {
+    otpCodeInput.value = otpCodeInput.value.replace(/\D/g, '').slice(0, 6);
+  });
+
+  verifyOtpSubmitBtn.addEventListener('click', handleVerifyOtpAndSubmit);
+
+  resendOtpBtn.addEventListener('click', () => {
+    if (!otpSession || Date.now() < otpSession.cooldownUntil) return;
+    dispatchOtpFlow(true);
+  });
+
+  changeEmailBtn.addEventListener('click', () => {
+    clearOtpState(true);
+    citizenEmailInput.focus();
+  });
 
   // Confirmation Actions
   copyIdBtn.addEventListener('click', async () => {

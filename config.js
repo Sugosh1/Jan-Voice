@@ -11,8 +11,8 @@
  * 4. Create a free EmailJS account at https://www.emailjs.com
  *    - Add an Email Service (e.g., Gmail) and copy EMAILJS_SERVICE_ID.
  *    - Create two templates:
- *      a) Registration Confirmation Template (variables: to_email, citizen_name,
- *         complaint_code, service_type, description, submitted_date, portal_url)
+ *      a) Registration OTP Template (variables: to_email, citizen_name,
+ *         otp_code, service_type, portal_url)
  *      b) Status Update Template (variables: to_email, citizen_name,
  *         complaint_code, status, assigned_officer, resolution_notes, portal_url)
  *    - Paste your Public Key, Service ID, and Template IDs below.
