@@ -289,7 +289,7 @@
   // --------------------------------------------------------------------------
   // EMAILJS NON-BLOCKING AUTOMATION
   // --------------------------------------------------------------------------
-  async function sendOtpEmail(toEmail, citizenName, serviceType, otpCode, complaintId) {
+  async function sendOtpEmail(toEmail, citizenName, serviceType, otpCode, complaintId, description) {
     if (!isEmailConfigured || !cfg.EMAILJS_SERVICE_ID || !cfg.EMAILJS_REGISTRATION_TEMPLATE_ID) {
       throw new Error('EmailJS keys are not configured in config.js.');
     }
@@ -303,6 +303,7 @@
       otp_code: otpCode,
       complaint_id: complaintId,
       service_type: serviceType,
+      description: description,
       portal_url: window.location.href.split('#')[0]
     });
   }
@@ -668,6 +669,7 @@
     const email = citizenEmailInput.value.trim().toLowerCase();
     const citizenName = fullNameInput.value.trim();
     const serviceType = serviceTypeInput.value;
+    const description = problemDescriptionInput.value.trim();
 
     const targetBtn = isResend ? resendOtpBtn : submitComplaintBtn;
     const targetLabel = isResend ? resendOtpBtn : submitComplaintBtnLabel;
@@ -683,7 +685,7 @@
         ? otpSession.complaintId
         : generateComplaintCode();
 
-      await sendOtpEmail(email, citizenName, serviceType, otpCode, complaintId);
+      await sendOtpEmail(email, citizenName, serviceType, otpCode, complaintId, description);
 
       otpSession = {
         code: otpCode,
