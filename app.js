@@ -289,7 +289,7 @@
   // --------------------------------------------------------------------------
   // EMAILJS NON-BLOCKING AUTOMATION
   // --------------------------------------------------------------------------
-  async function sendOtpEmail(toEmail, citizenName, serviceType, otpCode) {
+  async function sendOtpEmail(toEmail, citizenName, serviceType, otpCode, complaintId) {
     if (!isEmailConfigured || !cfg.EMAILJS_SERVICE_ID || !cfg.EMAILJS_REGISTRATION_TEMPLATE_ID) {
       throw new Error('EmailJS keys are not configured in config.js.');
     }
@@ -301,6 +301,7 @@
       to_email: toEmail,
       citizen_name: citizenName,
       otp_code: otpCode,
+      complaint_id: complaintId,
       service_type: serviceType,
       portal_url: window.location.href.split('#')[0]
     });
@@ -678,10 +679,15 @@
 
     try {
       const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
-      await sendOtpEmail(email, citizenName, serviceType, otpCode);
+      const complaintId = (isResend && otpSession && otpSession.complaintId)
+        ? otpSession.complaintId
+        : generateComplaintCode();
+
+      await sendOtpEmail(email, citizenName, serviceType, otpCode, complaintId);
 
       otpSession = {
         code: otpCode,
+        complaintId: complaintId,
         email: email,
         expiresAt: Date.now() + 5 * 60 * 1000, // 5-minute expiry
         attempts: 0,
@@ -777,7 +783,7 @@
     verifyOtpSubmitBtnLabel.textContent = 'Compressing & Submitting...';
 
     try {
-      const complaintCode = generateComplaintCode();
+      const complaintCode = otpSession.complaintId || generateComplaintCode();
       const compressedBlob = await compressImageToBlob(selectedComplaintPhotoFile, 1024, 0.75);
       const storagePath = `${complaintCode}_${Date.now()}.jpg`;
       const photoUrl = await uploadToSupabaseBucket('complaint-photos', storagePath, compressedBlob, 'image/jpeg');
