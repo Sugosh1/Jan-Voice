@@ -316,13 +316,21 @@
       return;
     }
     try {
+      const statusMessage =
+        resolutionNotes ||
+        complaint.resolution_description ||
+        `Your complaint status has been updated to ${newStatus}. Please track your complaint on the portal for full details.`;
+
       await window.emailjs.send(cfg.EMAILJS_SERVICE_ID, cfg.EMAILJS_STATUS_TEMPLATE_ID, {
         to_email: complaint.citizen_email,
         citizen_name: complaint.citizen_name,
+        complaint_id: complaint.complaint_code,
         complaint_code: complaint.complaint_code,
+        status_title: newStatus,
         status: newStatus,
+        status_message: statusMessage,
         assigned_officer: assignedOfficer || complaint.assigned_personnel_name || 'Gram Panchayat Administration',
-        resolution_notes: resolutionNotes || complaint.resolution_description || 'Please track your complaint on the portal for full details.',
+        resolution_notes: statusMessage,
         portal_url: window.location.href.split('#')[0]
       });
     } catch (err) {
@@ -1278,15 +1286,21 @@
 
       if (error) throw error;
 
-      // Automated Email #3: Issue Resolved
-      if (newStatus === 'Issue Resolved') {
-        sendStatusEmail(
-          complaint,
-          'Issue Resolved',
-          complaint.assigned_personnel_name,
-          complaint.resolution_description || 'Your civic grievance has been verified and marked as Issue Resolved. View proof on the Track a Complaint page.'
-        );
-      }
+      // Automated Status Update Email
+      const defaultMessages = {
+        Pending: 'Your complaint has been placed in the Pending queue for review.',
+        'In Progress': 'Your complaint is now In Progress and under active field review.',
+        'Work Completed': 'Field work has been completed and is awaiting final verification.',
+        'Issue Resolved':
+          complaint.resolution_description ||
+          'Your civic grievance has been verified and marked as Issue Resolved. View proof on the Track a Complaint page.'
+      };
+      sendStatusEmail(
+        complaint,
+        newStatus,
+        complaint.assigned_personnel_name,
+        defaultMessages[newStatus]
+      );
 
       await loadAllData();
       showToast(`${complaint.complaint_code} updated to ${newStatus}.`);
