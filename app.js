@@ -843,30 +843,28 @@
   // FEATURE 2: TRACK A COMPLAINT & REQUEST REMOVAL
   // --------------------------------------------------------------------------
   function updateStepper(status) {
-    [stepPending, stepProgress, stepCompleted, stepResolved].forEach((s) => s.classList.remove('done', 'current'));
-    [line1, line2, line3].forEach((l) => l.classList.remove('done'));
+    const steps = [stepPending, stepProgress, stepCompleted, stepResolved];
+    const lines = [line1, line2, line3];
+    const order = ['Pending', 'In Progress', 'Work Completed', 'Issue Resolved'];
 
-    if (status === 'Pending') {
-      stepPending.classList.add('current');
-    } else if (status === 'In Progress') {
-      stepPending.classList.add('done');
-      line1.classList.add('done');
-      stepProgress.classList.add('current');
-    } else if (status === 'Work Completed') {
-      stepPending.classList.add('done');
-      line1.classList.add('done');
-      stepProgress.classList.add('done');
-      line2.classList.add('done');
-      stepCompleted.classList.add('current');
-    } else if (status === 'Issue Resolved') {
-      stepPending.classList.add('done');
-      line1.classList.add('done');
-      stepProgress.classList.add('done');
-      line2.classList.add('done');
-      stepCompleted.classList.add('done');
-      line3.classList.add('done');
-      stepResolved.classList.add('done');
+    steps.forEach((s) => s.classList.remove('done', 'current'));
+    lines.forEach((l) => l.classList.remove('done'));
+
+    const normalized = String(status || '').trim();
+    const activeIndex = order.indexOf(normalized);
+    if (activeIndex === -1) return;
+
+    if (activeIndex === order.length - 1) {
+      steps.forEach((s) => s.classList.add('done'));
+      lines.forEach((l) => l.classList.add('done'));
+      return;
     }
+
+    for (let i = 0; i < activeIndex; i += 1) {
+      steps[i].classList.add('done');
+      if (lines[i]) lines[i].classList.add('done');
+    }
+    steps[activeIndex].classList.add('current');
   }
 
   function renderTrackResult(complaint) {

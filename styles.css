@@ -1024,44 +1024,30 @@ textarea.invalid,
   margin-bottom: 24px;
 }
 
-.stepper-step.active-pending .step-circle {
-  background-color: var(--status-pending);
-  border-color: var(--status-pending);
+.stepper-step.done .step-circle {
+  background-color: var(--primary);
+  border-color: var(--primary);
   color: #FFFFFF;
 }
 
-.stepper-step.active-pending .step-label {
-  color: #92400E;
+.stepper-step.done .step-label {
+  color: var(--primary);
 }
 
-.stepper-step.active-progress .step-circle {
-  background-color: var(--status-progress);
+.stepper-step.current .step-circle {
+  background-color: #FFFFFF;
   border-color: var(--status-progress);
-  color: #FFFFFF;
+  color: var(--status-progress);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-.stepper-step.active-progress .step-label {
-  color: #1E40AF;
+.stepper-step.current .step-label {
+  color: var(--status-progress);
+  font-weight: 700;
 }
 
-.stepper-step.completed .step-circle,
-.stepper-step.active-resolved .step-circle {
-  background-color: var(--status-resolved);
-  border-color: var(--status-resolved);
-  color: #FFFFFF;
-}
-
-.stepper-step.completed .step-label,
-.stepper-step.active-resolved .step-label {
-  color: #166534;
-}
-
-.stepper-line.filled {
-  background-color: var(--status-resolved);
-}
-
-.stepper-line.filled-progress {
-  background-color: var(--status-progress);
+.stepper-line.done {
+  background-color: var(--primary);
 }
 
 /* Result Details */
@@ -1636,6 +1622,11 @@ textarea.invalid,
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+}
+
+.stepper-track-4 .stepper-line {
+  margin-top: 16px;
+  margin-bottom: 0;
 }
 
 .res-resolution-block {
