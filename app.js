@@ -1061,7 +1061,8 @@
     adminEmptyState.classList.add('hidden');
     adminComplaintsList.innerHTML = filtered
       .map((c) => {
-        const deptStaff = fieldPersonnel.filter((p) => p.department === c.service_type);
+        const matchingStaff = fieldPersonnel.filter((p) => p.department === c.service_type);
+        const deptStaff = matchingStaff.length > 0 ? matchingStaff : fieldPersonnel;
         const staffOptionsHtml = deptStaff
           .map((p) => {
             const label =
